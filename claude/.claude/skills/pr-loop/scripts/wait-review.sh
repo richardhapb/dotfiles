@@ -32,12 +32,12 @@ query($owner: String!, $name: String!, $pr: Int!, $endCursor: String) {
     pullRequest(number: $pr) {
       reviewThreads(first: 100, after: $endCursor) {
         pageInfo { hasNextPage endCursor }
-        nodes { isResolved path line comments(first: 20) { nodes { author { login } body } } }
+        nodes { id isResolved path line comments(first: 20) { nodes { author { login } body } } }
       }
     }
   }
 }' \
     --jq '.data.repository.pullRequest.reviewThreads.nodes[]
         | select(.isResolved | not)
-        | "\n--- \(.path):\(.line // "outdated")\n"
+        | "\n--- \(.path):\(.line // "outdated") (thread \(.id))\n"
           + ([.comments.nodes[] | "\(.author.login): \(.body)"] | join("\n"))'

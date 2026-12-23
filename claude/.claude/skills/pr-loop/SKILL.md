@@ -7,7 +7,7 @@ description: Take a change from plan to a reviewed PR, iterating with Repo Guard
 
 Carry one change from a request to a PR that Repo Guardian has reviewed, with every finding either fixed or explained.
 
-Running this loop is the go-ahead to commit, push the PR branch and open the PR. It does not cover merging (a merge may deploy), pushing to the default branch, or replying to and resolving review threads.
+Running this loop is the go-ahead to commit, push the PR branch, open the PR, and reply to and resolve the Guardian findings you skip. It does not cover merging (a merge may deploy), pushing to the default branch, or answering threads that people started.
 
 If a PR is already open for the work (for example "a guardian comment landed"), check out its branch and start at step 5.
 
@@ -46,7 +46,7 @@ If it times out, say so. A missing review is not a clean one.
 
 ## 6. Fix
 
-Guardian's findings are claims to check against the code, not orders. Judge each unresolved thread on whether it is true and whether it is worth fixing, then fix it (with a test where one can cover it) or skip it and keep the reason for the report.
+Guardian's findings are claims to check against the code, not orders. Judge each unresolved thread on whether it is true and whether it is worth fixing, then fix it (with a test where one can cover it) or skip it.
 
 Anything that breaks behavior, security or data gets fixed. Nits are a judgement call, because every push costs another review that may bring new ones:
 
@@ -55,10 +55,18 @@ Anything that breaks behavior, security or data gets fixed. Nits are a judgement
 
 A review that brings only nits worth skipping ends the loop.
 
-A thread can be unresolved because its finding is new or because an earlier push did not satisfy it. Guardian resolves the ones it sees fixed.
+A thread can be unresolved because its finding is new or because an earlier push did not satisfy it. Guardian resolves the ones it sees fixed, so leave those alone.
+
+Close every skipped finding with its reason, so the PR shows it was weighed and not missed:
+
+```bash
+<skill-dir>/scripts/resolve-thread.sh <thread-id> "<why it is skipped>"
+```
+
+The reply is published under Richard's name: load the `richard-tone` skill, and keep it to the reason in a sentence or two. Resolving does not trigger a new review, so the last verdict can still read "Changes requested".
 
 If anything changed, go back to step 3. The loop ends when the review of the current `HEAD` leaves nothing you intend to change and CI passes. "All good to merge" can still carry nits worth fixing.
 
 ## Report
 
-The PR link, what each round fixed, what was skipped and why, the state of the checks, and that the PR is not merged.
+The PR link, what each round fixed, what was skipped and why (point out anything above a nit), the state of the checks, and that the PR is not merged.
