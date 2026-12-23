@@ -46,16 +46,18 @@ If it times out, say so. A missing review is not a clean one.
 
 ## 6. Fix
 
-Guardian's findings are claims to check against the code, not orders. For each unresolved thread:
+Guardian's findings are claims to check against the code, not orders. Judge each unresolved thread on whether it is true and whether it is worth fixing, then fix it (with a test where one can cover it) or skip it and keep the reason for the report.
 
-- Real: fix it, with a test where one can cover it.
-- Wrong or not worth it: leave the code, and keep the reason for the report.
+Anything that breaks behavior, security or data gets fixed. Nits are a judgement call, because every push costs another review that may bring new ones:
+
+- Worth it: a user or maintainer would actually run into it, or it makes the code or its description wrong, and the fix is small and safe.
+- Skip: taste, hypothetical cases, or a fix that adds more code or risk than the problem deserves.
+
+A review that brings only nits worth skipping ends the loop.
 
 A thread can be unresolved because its finding is new or because an earlier push did not satisfy it. Guardian resolves the ones it sees fixed.
 
 If anything changed, go back to step 3. The loop ends when the review of the current `HEAD` leaves nothing you intend to change and CI passes. "All good to merge" can still carry nits worth fixing.
-
-After three rounds in a row that bring only nits, stop and ask whether to keep going.
 
 ## Report
 
